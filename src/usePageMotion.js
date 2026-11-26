@@ -39,7 +39,9 @@ export function usePageMotion(scope) {
         '.preview-intro, .editor, .section-heading, .feature-card, .setup > div, .steps li, .download-section',
       ).map((element) => {
         const tween = gsap.from(element, {
-          y: 22, opacity: 0.35, duration: 0.65, ease: 'power2.out',
+          // Keep preview controls stationary when scrolling to click them.
+          y: element.matches('.editor') ? 0 : 22,
+          opacity: 0.35, duration: 0.65, ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: element, start: 'clamp(top 90%)', once: true,

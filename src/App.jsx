@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { usePageMotion, usePreviewMotion } from "./usePageMotion";
 import "./App.css";
-const repo = "https://github.com/anhnhv2503/VaKey";
-const download = `${repo}/releases/download/VaKey-v2/VaKey-2.0.0-portable-win-x64.zip`;
+import { site } from './siteContent';
+const { repo, download } = site;
 import { VscGithub } from "react-icons/vsc";
 function Icon({ windows = false }) {
   return (
@@ -126,7 +126,7 @@ function App() {
           </a>
           <a href={`${repo}/releases`}>What’s new</a>
         </nav>
-        <a className="github-link" href={repo}>
+        <a className="github-link" href={repo} aria-label="VaKey on GitHub">
           <VscGithub size={24} />
         </a>
         <Download small />
@@ -152,6 +152,7 @@ function App() {
               <span>NEW</span> Say hello to VaKey 2.0
             </a>
             <h1 id="hero-title">
+              <span className="sr-only">VaKey — Vietnamese typing tool for Windows: </span>
               Two languages.
               <br />
               One happy{" "}
@@ -167,7 +168,7 @@ function App() {
               </span>
             </h1>
             <p>
-              A little tool for everything you want to say.
+              VaKey, your Vietnamese typing tool for Windows.
               <br className="desktop-break" /> Type in Vietnamese and English.
               Make yourself at home.
             </p>
@@ -381,6 +382,9 @@ function App() {
         </a>
         <span>A little tool. A lot of expression.</span>
         <div>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
           <a href={repo}>GitHub</a>
           <a href={`${repo}/issues`}>Report an issue</a>
           <span>Made for your words ♡</span>
