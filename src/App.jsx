@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { usePageMotion, usePreviewMotion } from "./usePageMotion";
 import "./App.css";
-import { site } from './siteContent';
+import { site } from "./siteContent";
+import { TiThMenuOutline } from "react-icons/ti";
+import { RiCloseLargeLine } from "react-icons/ri";
 const { repo, download } = site;
 import { VscGithub } from "react-icons/vsc";
 function Icon({ windows = false }) {
@@ -136,7 +138,7 @@ function App() {
           aria-controls="navigation"
           onClick={() => setMenu(!menu)}
         >
-          {menu ? "Close" : "Menu"}
+          {menu ? <RiCloseLargeLine /> : <TiThMenuOutline />}
         </button>
       </header>
       <main id="main">
@@ -152,7 +154,9 @@ function App() {
               <span>NEW</span> Say hello to VaKey 2.0
             </a>
             <h1 id="hero-title">
-              <span className="sr-only">VaKey — Vietnamese typing tool for Windows: </span>
+              <span className="sr-only">
+                VaKey — Vietnamese typing tool for Windows:{" "}
+              </span>
               Two languages.
               <br />
               One happy{" "}
