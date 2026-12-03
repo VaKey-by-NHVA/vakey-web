@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { respond } from '../server/respond.mjs';
+import download from '../api/download.js';
 
 const types = { '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 export async function createSiteServer() {
@@ -10,6 +11,7 @@ export async function createSiteServer() {
   const root = resolve('dist');
   return createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/api/download') return download(req, res);
     const file = resolve(root, '.' + decodeURIComponent(url.pathname));
     if (file.startsWith(root + sep) && types[extname(file)] && ['GET', 'HEAD'].includes(req.method)) {
       try {

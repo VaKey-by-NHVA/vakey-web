@@ -1,5 +1,19 @@
 import { test, expect } from '@playwright/test';
 
+test('visitors can complete and restart the project tour', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+  for (const title of ['Welcome to VaKey', 'Try the preview', 'Made for your words', 'Get started', 'Ready to download?']) {
+    await expect(page.locator('.driver-popover-title')).toHaveText(title);
+    await page.locator('.driver-popover-next-btn').click();
+  }
+  await expect(page.locator('.driver-popover')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await expect(page.locator('.driver-popover-title')).toHaveText('Welcome to VaKey');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.driver-popover')).toHaveCount(0);
+});
+
 test('prerendered pages remain readable and navigable with JavaScript disabled', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -7,7 +21,7 @@ test('prerendered pages remain readable and navigable with JavaScript disabled',
     await page.goto(`http://127.0.0.1:4173${path}`);
     await expect(page.locator('h1')).toBeVisible();
     expect((await page.locator('main').innerText()).length).toBeGreaterThan(500);
-    await expect(page.getByRole('link', { name: 'Download for Windows', exact: true }).first()).toHaveAttribute('href', /github.com\/anhnhv2503\/VaKey\/releases\/download/);
+    await expect(page.getByRole('link', { name: 'Download for Windows', exact: true }).first()).toHaveAttribute('href', /\/api\/download$/);
   }
   await page.getByRole('link', { name: 'About', exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);

@@ -1,4 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { driver } from "driver.js";
+import "driver.js/dist/driver.css";
 import { usePageMotion, usePreviewMotion } from "./usePageMotion";
 import "./App.css";
 import { site } from "./siteContent";
@@ -96,11 +98,31 @@ function Character({ kind }) {
 }
 function App() {
   const page = useRef(null);
+  const tour = useRef(null);
   const [menu, setMenu] = useState(false);
   const [language, setLanguage] = useState("vi");
   const [text, setText] = useState("Xin chào, thế giới!");
   usePageMotion(page);
   usePreviewMotion(page, language);
+  useEffect(() => () => tour.current?.destroy(), []);
+  function startTour() {
+    tour.current?.destroy();
+    tour.current = driver({
+      showProgress: true,
+      allowClose: true,
+      animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      popoverClass: "vakey-tour",
+      doneBtnText: "Finish",
+      steps: [
+        { element: ".hero-copy", popover: { title: "Welcome to VaKey", description: "A Vietnamese typing tool for Windows. Let’s take a quick look around." } },
+        { element: ".editor", popover: { title: "Try the preview", description: "Switch between sample languages and edit the text. This preview uses your device’s keyboard." } },
+        { element: "#features .section-heading", popover: { title: "Made for your words", description: "Explore Telex and VNI input, language switching, portability, and privacy." } },
+        { element: "#how-it-works .steps", popover: { title: "Get started", description: "Download the ZIP, extract it, and open VaKey.exe. Then choose your input method." } },
+        { element: "#download .button", popover: { title: "Ready to download?", description: "Get the latest Windows x64 release here." } },
+      ],
+    });
+    tour.current.drive();
+  }
   function changeLanguage(value) {
     setLanguage(value);
     setText(value === "vi" ? "Xin chào, thế giới!" : "Hello, world!");
@@ -150,8 +172,8 @@ function App() {
             <span className="handwritten">a little more you.</span>
           </div>
           <div className="hero-copy">
-            <a className="release-badge" href={`${repo}/releases/tag/VaKey-v2`}>
-              <span>NEW</span> Say hello to VaKey 2.0
+            <a className="release-badge" href={`${repo}/releases/latest`}>
+              <span>NEW</span> Explore the latest VaKey release
             </a>
             <h1 id="hero-title">
               <span className="sr-only">
@@ -177,9 +199,10 @@ function App() {
               Make yourself at home.
             </p>
             <Download />
+            <button className="tour-trigger" type="button" onClick={startTour}>Take a tour</button>
             <div className="download-meta">
               Windows 10/11 <span>·</span> Free & open source <span>·</span>{" "}
-              v2.0.0
+              Latest release
             </div>
             <a className="text-link" href={`${repo}/releases`}>
               Explore the releases
@@ -332,7 +355,7 @@ function App() {
               <div>
                 <h3>Download VaKey</h3>
                 <p>
-                  Get the portable ZIP for your Windows 10 or 11 computer (x64).
+                  Download the latest Windows x64 ZIP.
                 </p>
               </div>
             </li>
@@ -370,7 +393,7 @@ function App() {
           <p>Your keyboard’s new companion is ready when you are.</p>
           <Download />
           <div className="download-meta">
-            VaKey 2.0.0 <span>·</span> 42.9 MB <span>·</span> Windows x64
+            Latest release <span>·</span> Windows x64
           </div>
           <p className="mobile-note">
             On your phone? Open this page on your Windows computer to use VaKey.

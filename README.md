@@ -1,15 +1,15 @@
 # VaKey Web
 
-The responsive product website for [VaKey](https://github.com/anhnhv2503/VaKey), a free, open-source Vietnamese typing tool for Windows 10 and 11.
+The responsive product website for [VaKey](https://github.com/VaKey-by-NHVA/vakey-app), a free, open-source Vietnamese typing tool for Windows 10 and 11.
 
 **Website:** https://vakey-web.vercel.app  
-**Desktop application and releases:** https://github.com/anhnhv2503/VaKey
+**Desktop application and releases:** https://github.com/VaKey-by-NHVA/vakey-app
 
 This repository contains the website, not the desktop input engine. The editable language preview uses the visitor's existing keyboard.
 
 ## Features
 
-- Responsive landing page with direct Windows download links and setup instructions.
+- Responsive landing page with links to the latest Windows release and setup instructions.
 - Cream surfaces, SVG illustrations, and typography based on [DESIGN.md](./DESIGN.md).
 - GSAP entrance and scroll animations with reduced-motion support.
 - Prerendered React pages that provide meaningful content without JavaScript.
@@ -115,7 +115,7 @@ Check final status, content type, `Vary: Accept`, and response body. A successfu
 
 ## Maintaining content
 
-- Update the download URL in [siteContent.js](./src/siteContent.js) and the corresponding version and file-size labels in [App.jsx](./src/App.jsx) when promoting a release. Update structured release fields in [build-site.mjs](./scripts/build-site.mjs) as well.
+- The download link in [siteContent.js](./src/siteContent.js) uses the download endpoint to find the ZIP in the latest GitHub release.
 - Keep the canonical origin aligned with the public domain. Change `site.updated` when page content changes, rather than on every deployment.
 - Validate feature and privacy claims against the upstream repository and actual hosting configuration.
 - Inter and DM Sans load from Google Fonts. DM Sans substitutes for the unavailable Family font; using Family requires supplying a licensed font file.
